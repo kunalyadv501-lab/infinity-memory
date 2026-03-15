@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Super Hopper Game</title>
+
+<style>
+
+body{
+margin:0;
+background:#222;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+}
+
+#game{
+width:800px;
+height:300px;
+background:#333;
+border-radius:10px;
+position:relative;
+overflow:hidden;
+}
+
+#player{
+width:40px;
+height:40px;
+background:#00ffcc;
+position:absolute;
+bottom:0;
+left:50px;
+border-radius:5px;
+}
+
+#obstacle{
+width:40px;
+height:40px;
+background:red;
+position:absolute;
+bottom:0;
+right:-40px;
+animation:move 2s linear infinite;
+}
+
+@keyframes move{
+0%{right:-40px;}
+100%{right:100%;}
+}
+
+.jump{
+animation:jump 0.6s linear;
+}
+
+@keyframes jump{
+0%{bottom:0;}
+50%{bottom:120px;}
+100%{bottom:0;}
+}
+
+#score{
+position:absolute;
+top:10px;
+left:10px;
+color:white;
+font-size:20px;
+}
+
+#gameOver{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:white;
+font-size:30px;
+display:none;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div id="game">
+
+<div id="score">Score: 0</div>
+
+<div id="player"></div>
+
+<div id="obstacle"></div>
+
+<div id="gameOver">GAME OVER</div>
+
+</div>
+
+<script>
+
+let player=document.getElementById("player")
+let obstacle=document.getElementById("obstacle")
+let scoreText=document.getElementById("score")
+let gameOver=document.getElementById("gameOver")
+
+let score=0
+
+document.addEventListener("keydown",function(e){
+
+if(e.code=="Space"){
+jump()
+}
+
+})
+
+function jump(){
+
+if(player.classList!="jump"){
+player.classList.add("jump")
+
+setTimeout(function(){
+player.classList.remove("jump")
+},600)
+
+}
+
+}
+
+let check=setInterval(function(){
+
+let playerTop=parseInt(window.getComputedStyle(player).getPropertyValue("bottom"))
+let obstacleLeft=parseInt(window.getComputedStyle(obstacle).getPropertyValue("left"))
+
+if(obstacleLeft<90 && obstacleLeft>50 && playerTop<40){
+
+gameOver.style.display="block"
+obstacle.style.animation="none"
+
+clearInterval(check)
+
+}
+
+},10)
+
+setInterval(function(){
+score++
+scoreText.innerHTML="Score: "+score
+},1000)
+
+</script>
+
+</body>
+</html>
